@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phish Sniper - Sign In</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Source+Code+Pro:wght@400;500;600&display=swap');
+
+body{
+    min-height:100vh;
+    overflow:hidden;
+    font-family:'Orbitron',sans-serif;
+    background:
+        radial-gradient(circle at 50% 20%, rgba(255,255,255,.95) 0%, rgba(225,245,255,.92) 30%, rgba(183,224,247,.96) 70%, #8cc9ec 100%);
+    color:#063b91;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    position:relative;
+}
+
+/* Soft background grid */
+.grid{
+    position:absolute;
+    width:200%;
+    height:200%;
+    background-image:
+        linear-gradient(rgba(0,86,190,0.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,86,190,0.055) 1px, transparent 1px);
+    background-size:50px 50px;
+    animation:moveGrid 20s linear infinite;
+    opacity:.8;
+}
+
+@keyframes moveGrid{
+    from{transform:translate(0,0);}
+    to{transform:translate(-50px,-50px);}
+}
+
+/* Floating Items */
+.floating{
+    position:absolute;
+    color:rgba(0,72,170,.16);
+    font-family:'Source Code Pro',monospace;
+    animation:float linear infinite;
+    white-space:nowrap;
+    pointer-events:none;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(110vh);
+        opacity:0;
+    }
+    20%{opacity:1;}
+    80%{opacity:1;}
+    to{
+        transform:translateY(-20vh);
+        opacity:0;
+    }
+}
+
+/* Signin Card */
+.signin-card{
+    position:relative;
+    z-index:5;
+    width:420px;
+    max-width:90%;
+    background:rgba(255,255,255,.91);
+    border:2px solid rgba(19,91,190,.18);
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
+    border-radius:20px;
+    padding:40px;
+    box-shadow:
+        0 12px 40px rgba(18,76,135,.18),
+        0 0 30px rgba(0,119,255,.10);
+}
+
+/* Heading */
+h1{
+    text-align:center;
+    margin-bottom:10px;
+    color:#0845a6;
+    text-shadow:0 2px 8px rgba(0,90,210,.18);
+}
+
+.subtitle{
+    text-align:center;
+    margin-bottom:30px;
+    font-family:'Source Code Pro',monospace;
+    color:#24558e;
+    opacity:1;
+}
+
+/* Inputs */
+.input-group{
+    margin-bottom:20px;
+}
+
+label{
+    display:block;
+    margin-bottom:8px;
+    font-size:.9rem;
+    color:#123f78;
+    font-weight:600;
+}
+
+input{
+    width:100%;
+    padding:14px;
+    border-radius:10px;
+    border:2px solid #8ebce4;
+    background:#ffffff;
+    color:#12345d;
+    font-family:'Source Code Pro',monospace;
+    font-size:.95rem;
+    box-shadow:inset 0 1px 3px rgba(0,50,100,.06);
+}
+
+input::placeholder{
+    color:#6c87a5;
+    opacity:1;
+}
+
+input:focus{
+    outline:none;
+    border-color:#1769d1;
+    box-shadow:0 0 0 3px rgba(23,105,209,.12);
+}
+
+/* Button */
+.signin-btn{
+    width:100%;
+    padding:14px;
+    margin-top:10px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    background:linear-gradient(135deg,#0845c6,#1269dc);
+    color:#fff;
+    font-family:'Orbitron',sans-serif;
+    font-weight:bold;
+    letter-spacing:1px;
+    transition:.3s;
+    box-shadow:0 7px 18px rgba(0,75,190,.22);
+}
+
+.signin-btn:hover{
+    transform:scale(1.03);
+    background:linear-gradient(135deg,#063aa8,#0b5fcf);
+    box-shadow:0 10px 25px rgba(0,75,190,.32);
+}
+
+/* Home Link */
+.home-link{
+    display:block;
+    text-align:center;
+    margin-top:20px;
+    color:#0753b9;
+    text-decoration:none;
+    font-family:'Source Code Pro',monospace;
+    font-weight:600;
+}
+
+.home-link:hover{
+    text-shadow:0 0 8px rgba(0,90,210,.3);
+}
+
+/* Footer */
+footer{
+    position:absolute;
+    bottom:10px;
+    width:100%;
+    text-align:center;
+    color:#174c80;
+    opacity:.7;
+    font-size:.8rem;
+    font-family:'Source Code Pro',monospace;
+    z-index:4;
+}
+
+/* Mobile visibility */
+@media(max-width:600px){
+    body{
+        overflow:auto;
+        padding:20px 0;
+    }
+
+    .signin-card{
+        padding:30px 24px;
+        width:calc(100% - 30px);
+    }
+
+    h1{
+        font-size:1.6rem;
+    }
+
+    footer{
+        position:relative;
+        bottom:auto;
+        margin-top:15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="grid"></div>
+
+<div class="floating" style="left:8%;animation-duration:18s;">010101 // SECURE</div>
+<div class="floating" style="left:72%;animation-duration:23s;">THREAT_SCAN_ACTIVE</div>
+<div class="floating" style="left:25%;animation-duration:20s;">[ PHISH_SNIPER ]</div>
+<div class="floating" style="left:84%;animation-duration:26s;">ACCESS_CONTROL</div>
+
+<div class="signin-card">
+
+    <h1>PHISH SNIPER</h1>
+
+    <div class="subtitle">
+        Secure access to your phishing detection system
+    </div>
+
+    <form id="signinForm" action="#" method="post">
+
+        <label for="email">Username:</label><br>
+        <input type="text" id="email" name="email" required
+        placeholder="Enter Username (email)"><br><br>
+
+        <label for="password">Password:</label><br>
+        <input type="password" id="password" name="password" required
+        placeholder="Enter Password"><br><br>
+
+        <button type="submit" class="signin-btn">Sign In</button>
+
+    </form>
+
+</div>
+
+<footer>
+    PHISH SNIPER &nbsp;|&nbsp; Secure Threat Detection
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,621 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="phishSniper_logo.jpeg">
+<title>Phish Sniper | Sign Up</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&family=Source+Code+Pro&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+    overflow:hidden;
+    font-family:'Orbitron',sans-serif;
+    background:radial-gradient(circle at center,#0f172a,#020617);
+    color:#00f7ff;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    position:relative;
+}
+
+/* Grid */
+.grid{
+    position:absolute;
+    width:200%;
+    height:200%;
+    background-image:
+    linear-gradient(rgba(0,255,255,0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,255,255,0.08) 1px, transparent 1px);
+    background-size:50px 50px;
+    animation:moveGrid 20s linear infinite;
+}
+
+@keyframes moveGrid{
+    from{transform:translate(0,0);}
+    to{transform:translate(-50px,-50px);}
+}
+
+/* Scan Beam */
+.scan-beam{
+    position:absolute;
+    width:100%;
+    height:4px;
+    background:linear-gradient(
+    90deg,
+    transparent,
+    #00f7ff,
+    transparent);
+    box-shadow:0 0 25px #00f7ff;
+    animation:scan 5s linear infinite;
+}
+
+@keyframes scan{
+    from{top:-10px;}
+    to{top:100vh;}
+}
+
+/* Floating Items */
+.floating{
+    position:absolute;
+    color:rgba(0,247,255,.3);
+    font-family:'Source Code Pro',monospace;
+    animation:float linear infinite;
+    white-space:nowrap;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(110vh);
+        opacity:0;
+    }
+    20%{
+        opacity:1;
+    }
+    80%{
+        opacity:1;
+    }
+    to{
+        transform:translateY(-20vh);
+        opacity:0;
+    }
+}
+
+/* Signup Card */
+.signup-card{
+    position:relative;
+    z-index:5;
+    width:420px;
+    max-width:90%;
+    background:rgba(0,0,0,0.65);
+    border:1px solid rgba(0,247,255,0.3);
+    backdrop-filter:blur(10px);
+    border-radius:20px;
+    padding:40px;
+    box-shadow:
+        0 0 20px rgba(0,247,255,.2),
+        0 0 40px rgba(0,247,255,.1);
+}
+
+h1{
+    text-align:center;
+    margin-bottom:10px;
+    text-shadow:0 0 15px #00f7ff;
+}
+
+.subtitle{
+    text-align:center;
+    margin-bottom:30px;
+    font-family:'Source Code Pro',monospace;
+    opacity:.8;
+}
+
+/* Inputs */
+.input-group{
+    margin-bottom:20px;
+}
+
+label{
+    display:block;
+    margin-bottom:8px;
+    font-size:.9rem;
+}
+
+input{
+    width:100%;
+    padding:14px;
+    border-radius:10px;
+    border:1px solid rgba(0,247,255,.3);
+    background:rgba(255,255,255,.05);
+    color:white;
+    font-family:'Source Code Pro',monospace;
+}
+
+input:focus{
+    outline:none;
+    border-color:#00f7ff;
+    box-shadow:0 0 15px rgba(0,247,255,.4);
+}
+
+/* Button */
+.signup-btn{
+    width:100%;
+    padding:14px;
+    margin-top:10px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    background:#00f7ff;
+    color:#000;
+    font-family:'Orbitron',sans-serif;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.signup-btn:hover{
+    transform:scale(1.03);
+    box-shadow:0 0 25px #00f7ff;
+}
+
+/* Home Link */
+.home-link{
+    display:block;
+    text-align:center;
+    margin-top:20px;
+    color:#00f7ff;
+    text-decoration:none;
+    font-family:'Source Code Pro',monospace;
+}
+
+.home-link:hover{
+    text-shadow:0 0 10px #00f7ff;
+}
+
+footer{
+    position:absolute;
+    bottom:10px;
+    width:100%;
+    text-align:center;
+    opacity:.5;
+    font-size:.8rem;
+    font-family:'Source Code Pro',monospace;
+}
+</style>
+<style>
+
+/* =========================================================
+   PHISH SNIPER - BRIGHT VISIBLE THEME
+   Keeps all existing page content and functionality.
+   ========================================================= */
+
+html, body {
+    color-scheme: light;
+}
+
+body {
+    background:
+        radial-gradient(circle at 50% 15%, rgba(255,255,255,.98) 0%,
+        rgba(232,246,255,.97) 32%,
+        rgba(194,226,248,.98) 70%,
+        #8fc9ed 100%) !important;
+    color: #073b83 !important;
+}
+
+/* Keep the existing grid, but make it subtle and visible */
+.grid {
+    background-image:
+        linear-gradient(rgba(0,86,190,.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,86,190,.055) 1px, transparent 1px) !important;
+    opacity: .8 !important;
+}
+
+/* Remove the moving line from the previous dark design */
+.scan-beam {
+    display: none !important;
+}
+
+/* Background logo remains visible without overpowering content */
+.logo-wrapper {
+    opacity: .12 !important;
+    pointer-events: none !important;
+}
+
+.logo-bg {
+    filter: none !important;
+}
+
+/* Navigation */
+nav {
+    color: #0845a6 !important;
+}
+
+.nav-logo {
+    color: #0845a6 !important;
+    text-shadow: 0 2px 8px rgba(0,70,170,.16) !important;
+}
+
+.nav-dropdown-toggle {
+    background: rgba(255,255,255,.90) !important;
+    color: #123f78 !important;
+    border-color: #75a9d8 !important;
+    box-shadow: 0 4px 15px rgba(20,75,130,.10) !important;
+}
+
+.nav-dropdown-toggle:hover {
+    background: #fff !important;
+    border-color: #1769d1 !important;
+}
+
+.nav-dropdown-menu {
+    background: rgba(255,255,255,.98) !important;
+    border-color: #8ebce4 !important;
+    box-shadow: 0 12px 30px rgba(20,75,130,.16) !important;
+}
+
+.nav-dropdown-menu a {
+    color: #174c80 !important;
+}
+
+.nav-dropdown-menu a:hover {
+    background: #eaf5ff !important;
+    color: #064db4 !important;
+}
+
+/* Main content containers */
+.page,
+.container {
+    color: #123f78 !important;
+}
+
+.hero,
+.about-hero {
+    color: #123f78 !important;
+}
+
+.hero h1,
+.about-hero h1,
+.container h1,
+.glitch {
+    color: #0845a6 !important;
+    text-shadow:
+        2px 2px 0 rgba(0,88,190,.12),
+        0 4px 12px rgba(0,88,190,.16) !important;
+}
+
+/* Remove dark/glitch appearance while retaining the same wording */
+.glitch::before,
+.glitch::after {
+    color: #0845a6 !important;
+    opacity: .12 !important;
+}
+
+.hero p,
+.about-hero p,
+.subtitle {
+    color: #24558e !important;
+}
+
+/* Cards */
+.scanner,
+.quick-card,
+.mission-card,
+.feature-card,
+.stat-card,
+.terminal,
+.controls,
+.link-row,
+.team-card,
+.signup-card,
+.signin-card {
+    background: rgba(255,255,255,.91) !important;
+    color: #123f78 !important;
+    border-color: rgba(19,91,190,.20) !important;
+    box-shadow:
+        0 12px 35px rgba(18,76,135,.13),
+        0 0 25px rgba(0,119,255,.07) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+/* Text inside cards */
+.scanner h2,
+.quick-card h3,
+.mission-card h2,
+.feature-card h3,
+.stat-label,
+.section-label,
+.team-card h3 {
+    color: #0845a6 !important;
+}
+
+.quick-card p,
+.mission-card p,
+.feature-card p,
+.stat-label,
+.about-hero p,
+.scanner-label {
+    color: #24558e !important;
+}
+
+/* Inputs */
+input,
+textarea,
+select,
+.scanner-input,
+.search-box {
+    background: #fff !important;
+    color: #12345d !important;
+    border-color: #8ebce4 !important;
+    box-shadow: inset 0 1px 3px rgba(0,50,100,.06) !important;
+}
+
+input::placeholder,
+textarea::placeholder,
+.scanner-input::placeholder,
+.search-box::placeholder {
+    color: #6c87a5 !important;
+    opacity: 1 !important;
+}
+
+input:focus,
+textarea:focus,
+select:focus,
+.scanner-input:focus,
+.search-box:focus {
+    outline: none !important;
+    border-color: #1769d1 !important;
+    box-shadow: 0 0 0 3px rgba(23,105,209,.12) !important;
+}
+
+/* Buttons */
+button,
+.scan-btn,
+.signin-btn,
+.signup-btn,
+.filter-btn {
+    font-family: 'Orbitron', sans-serif !important;
+}
+
+.scan-btn,
+.signin-btn,
+.signup-btn,
+.filter-btn.active,
+.filter-btn:hover {
+    background: linear-gradient(135deg,#0845c6,#1269dc) !important;
+    color: #fff !important;
+    border-color: transparent !important;
+    box-shadow: 0 7px 18px rgba(0,75,190,.20) !important;
+}
+
+.scan-btn:hover,
+.signin-btn:hover,
+.signup-btn:hover,
+.filter-btn.active:hover {
+    background: linear-gradient(135deg,#063aa8,#0b5fcf) !important;
+    box-shadow: 0 10px 25px rgba(0,75,190,.28) !important;
+}
+
+.filter-btn {
+    background: #fff !important;
+    color: #174c80 !important;
+    border-color: #8ebce4 !important;
+}
+
+/* Links */
+a,
+.home-link {
+    color: #0753b9 !important;
+}
+
+a:hover,
+.home-link:hover {
+    color: #063d91 !important;
+}
+
+/* Tables / fake-link database */
+.link-row,
+.link-info,
+.fake-url,
+.impersonates,
+.reports,
+.tag,
+.risk-badge {
+    color: #174c80 !important;
+}
+
+.fake-url {
+    color: #0845a6 !important;
+}
+
+.status-blocked {
+    color: #16733c !important;
+}
+
+.risk-critical {
+    color: #b42318 !important;
+}
+
+.risk-high {
+    color: #b54708 !important;
+}
+
+.risk-medium {
+    color: #8a6100 !important;
+}
+
+/* Terminal remains readable on the light design */
+.terminal {
+    color: #174c80 !important;
+}
+
+/* Footer */
+footer {
+    color: #174c80 !important;
+    opacity: .75 !important;
+}
+
+/* Chatbot */
+.chat-bot-msg,
+.chat-user-msg,
+.chat-footer {
+    color: #174c80 !important;
+}
+
+.chat-bot-msg,
+.chat-user-msg {
+    background: rgba(255,255,255,.94) !important;
+    border-color: #9bc4e5 !important;
+}
+
+/* Floating cybersecurity text */
+.floating-item {
+    color: rgba(0,72,170,.16) !important;
+}
+
+/* Responsive visibility */
+@media (max-width: 700px) {
+    body {
+        overflow-x: hidden !important;
+    }
+
+    .signin-card,
+    .signup-card {
+        width: calc(100% - 30px) !important;
+    }
+}
+
+</style>
+</head>
+<body>
+
+<div class="grid"></div>
+<div class="scan-beam"></div>
+
+<div class="signup-card">
+
+    <h1>PHISH SNIPER</h1>
+
+    <div class="subtitle">
+        Create a Secure Account
+    </div>
+
+    <form id="signupForm">
+
+        <div class="input-group">
+            <label>Full Name</label>
+            <input
+                type="text" id="fullName"
+                required
+                placeholder="Enter your full name">
+        </div>
+
+        <div class="input-group">
+            <label>Email Address</label>
+            <input
+                type="email" id="email"
+                required
+                placeholder="Enter your email">
+        </div>
+
+        <div class="input-group">
+            <label>Password</label>
+            <input
+                type="password" id="password"
+                required
+                placeholder="Create a password">
+        </div>
+
+        <div class="input-group">
+            <label>Confirm Password</label>
+            <input
+                type="password" id="confirmPassword"
+                required
+                placeholder="Confirm your password">
+
+        <button type="submit" class="signup-btn">
+            Sign up
+        </button>
+
+    </form>
+
+    <a href="file:///C:/Users/ianma/OneDrive/Documents/final%20year%20project/option%202%20final%20year%20p%20,%20home%20page.html" class="home-link">
+        ← Back to Home
+    </a>
+
+</div>
+
+<footer>
+    © 2026 Phish Sniper | Cybersecurity Interface
+</footer>
+
+<script>
+
+
+// Redirect after signup 
+document.getElementById("signupForm")
+.addEventListener("submit", function(e){
+
+    e.preventDefault();
+
+//Saving data to localStorage
+const user = {
+    fullName: document.getElementById("fullName").value,
+    email: document.getElementById("email").value,
+    password: document.getElementById("password").value
+};
+localStorage.setItem("user", JSON.stringify(user));
+
+    alert("Account created successfully!");
+
+    window.location.href = "Sign-in.html";
+});
+
+// Floating cyber items 
+const items = [
+    "🔒 SSL Secure",
+    "🛡 Threat Detection",
+    "URL Analysis",
+    "⚠ Suspicious Link",
+    "Domain Reputation",
+    "Phishing Scan",
+    "SAFE ✓",
+    "Threat Feed",
+    "IP Verification"
+];
+
+for(let i=0;i<25;i++){
+
+    const item = document.createElement("div");
+
+    item.className = "floating";
+
+    item.innerText =
+    items[Math.floor(Math.random()*items.length)];
+
+    item.style.left =
+    Math.random()*100 + "vw";
+
+    item.style.fontSize =
+    (12 + Math.random()*10) + "px";
+
+    item.style.animationDuration =
+    (10 + Math.random()*15) + "s";
+
+    item.style.animationDelay =
+    Math.random()*8 + "s";
+
+    document.body.appendChild(item);
+}
+</script>
+
+</body>
+</html>
